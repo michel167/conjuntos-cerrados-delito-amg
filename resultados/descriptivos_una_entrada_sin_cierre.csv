@@ -1,0 +1,10 @@
+﻿sit2,segmentos,km,nse,conectividad,integracion,negocios_km,delitos_km,pct_poniente
+abierto,324074,12460,3.71,3.25,799,16.7,12.9,16
+perimetro_100_300,34497,1117,4.37,3.03,552,9,8.5,32
+perimetro_0_100,13190,370,4.86,2.88,444,6.3,6.8,32
+avenida_colindante,6478,208,5.1,3.15,780,14.3,9.6,41
+una_entrada_sin_cierre,14455,474,4.03,2.6,285,1.6,4.6,16
+una_entrada_verificada_abierta,2982,84,3.78,2.6,239,2.9,7.6,13
+calle_cerrada_vecinos,5687,122,5.15,2.5,676,3,4.2,43
+enclave,42386,1087,5.38,2.83,232,1.3,4,33
+enclave_chico,23615,580,5.29,2.77,398,1.5,3.8,41

@@ -1,0 +1,11 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.rds
+desktop.ini
+.DS_Store
+Thumbs.db
+# Capas pesadas: se publican como archivos del Release, no en el repositorio
+datos/red_segmentos_amg.gpkg
+datos/auditoria_tipos_cierre.gpkg

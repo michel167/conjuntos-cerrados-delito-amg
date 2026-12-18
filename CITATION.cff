@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usas estos datos o este código, cítalos así."
+type: dataset
+title: "El costo de la barda y el miedo de afuera: delito registrado y conjuntos residenciales cerrados en el Área Metropolitana de Guadalajara, 2020–2026"
+authors:
+  - family-names: "Rosado Rivial"
+    given-names: "Michel"
+version: "2026.10"
+date-released: "2026-12-18"
+license: CC-BY-4.0
+keywords:
+  - criminalidad
+  - conjuntos cerrados
+  - space syntax
+  - Guadalajara
+  - datos abiertos

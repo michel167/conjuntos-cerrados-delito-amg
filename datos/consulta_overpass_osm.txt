@@ -1,0 +1,14 @@
+Consultas a OpenStreetMap (Overpass API) usadas para el inventario de cierres.
+Area: bbox 20.40,-103.70,20.85,-103.15 (sur, oeste, norte, este).
+
+1) Calles con acceso restringido, barreras y conjuntos cerrados (inventario_cierres.R):
+oq <- sprintf('[out:json][timeout:300];(way["highway"]["access"~"^(private|no|residents|permit|destination)$"](%s);way["highway"]["motor_vehicle"~"^(private|no)$"](%s);node["barrier"~"^(gate|lift_gate|guard_house|booth|swing_gate|sliding_gate)$"](%s);way["landuse"="residential"]["access"~"^(private|no)$"](%s);way["gated"="yes"](%s););out geom;', bb, bb, bb, bb, bb)
+
+2) Vialidades principales, usadas para excluir avenidas del inventario (inventario_cierres_v2.R):
+oq <- sprintf('[out:json][timeout:300];way["highway"~"^(motorway|trunk|primary|secondary|busway|motorway_link|trunk_link|primary_link|secondary_link)$"](%s);out geom;', bb)
+
+Filtros posteriores (inventario_cierres_v2.R):
+- De las calles restringidas solo entran las clases highway = residential, living_street, unclassified, tertiary, road (se excluyen service, footway, path, track, pedestrian, busway).
+- Un segmento de la red se marca cerrado si esta a 10 m o menos de una de esas calles y no es vialidad principal (a 12 m o menos de una vialidad principal de OSM, o en el 5% de mayor eleccion de la red).
+- Barreras: gate, lift_gate, swing_gate, sliding_gate, guard_house, booth a mas de 15 m de una vialidad principal. En los datos descargados (30-sep-2026) solo aparecen gate, lift_gate y swing_gate.
+- La consulta no incluyo access=customers ni access=delivery, ni barrier=chain, barrier=bollard o barrier=fence.
